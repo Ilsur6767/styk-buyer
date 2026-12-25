@@ -1,0 +1,107 @@
+.dialog {
+  padding: 25px;
+  border: 0;
+  color: var(--ink);
+  border-radius: 6px;
+  width: min(486px, 94vw);
+  max-height: 90dvh;
+  box-shadow: 0 20px 70px #081e3830;
+  background: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog {
+    animation: appear 0.18s ease-out;
+  }
+}
+.dialog::backdrop {
+  background: #15161073;
+  backdrop-filter: blur(4px);
+}
+.dialog[data-wide="true"] {
+  width: min(700px, 94vw);
+}
+.dialog p {
+  margin: 12px 0;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.heading h2 {
+  font-size: 25px;
+}
+.heading button {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+.field {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.field dt,
+.options small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.field dd {
+  font-weight: 550;
+}
+.options {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.options button {
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 26px 1fr 18px;
+  text-align: left;
+  gap: 8px;
+  font-weight: 600;
+  padding: 14px 12px;
+  border-radius: 4px;
+}
+.options button:hover {
+  background: var(--warm);
+  color: var(--ink);
+}
+.options button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+}
+.options small {
+  display: block;
+  margin-top: 4px;
+}
+.options button[aria-pressed="true"] small {
+  color: #deded9;
+}
+.options button[aria-pressed="true"] svg {
+  color: #ff8855;
+}
+.num {
+  font-family: var(--mono);
+  opacity: 0.8;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 480px) {
+  .dialog {
+    padding: 17px;
+  }
+  .options button {
+    padding: 11px 8px;
+    grid-template-columns: 20px 1fr 18px;
+  }
+}

@@ -1,0 +1,153 @@
+.header {
+  border-bottom: 1px solid var(--ink);
+}
+.bar,
+.page,
+.footer {
+  width: var(--width);
+  margin: auto;
+}
+.bar,
+.brand,
+.footer {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 74px;
+}
+.brand {
+  font:
+    600 28px / 1.2 Oswald,
+    sans-serif;
+  letter-spacing: -0.035em;
+  gap: 7px;
+}
+.caption {
+  margin-left: 22px;
+  border-left: 1px solid var(--line);
+  padding: 3px 0 3px 22px;
+  font-weight: 500;
+}
+.history {
+  flex: none;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.history:hover {
+  background: #eeede5;
+}
+.account {
+  margin-left: 26px;
+  gap: 11px;
+  font-weight: 600;
+  min-width: 0;
+  max-width: min(35%, 350px);
+}
+.account .long {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.caption,
+.brand {
+  flex: none;
+}
+.footer button {
+  max-width: 48%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.notice:not(:empty) {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-weight: 500;
+  max-width: 92vw;
+  width: max-content;
+  background: var(--ink);
+  color: white;
+  padding: 13px 20px;
+  border-radius: 4px;
+  box-shadow: 0 6px 24px #15161024;
+}
+.short {
+  display: none;
+}
+.account svg:first-child {
+  box-sizing: content-box;
+  padding: 9px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 3px;
+}
+.footer {
+  justify-content: space-between;
+  padding: 28px 0 44px;
+  color: var(--muted);
+  font-size: 13px;
+  gap: 12px;
+}
+@media (max-width: 850px) {
+  .caption {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .bar {
+    height: 56px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  .long,
+  .account svg:last-child {
+    display: none;
+  }
+  .short {
+    display: block;
+  }
+  .account {
+    max-width: none;
+    margin-left: 14px;
+    gap: 7px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+  .history {
+    padding: 9px 10px;
+  }
+  .footer {
+    flex-direction: column;
+    align-items: start;
+    font-size: 12px;
+    padding: 22px 0 32px;
+  }
+  .footer button {
+    max-width: 100%;
+  }
+}
+@media (max-width: 355px) {
+  .history svg {
+    display: none;
+  }
+  .account {
+    margin-left: 10px;
+  }
+  .account svg:first-child {
+    display: none;
+  }
+  .account svg:last-child {
+    display: block;
+  }
+}

@@ -1,0 +1,133 @@
+@font-face {
+  font-family: Golos;
+  src: url("/fonts/golos-text-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Golos;
+  src: url("/fonts/golos-text-cyrillic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0400-052F, U+2116, U+20BD;
+}
+@font-face {
+  font-family: Oswald;
+  src: url("/fonts/oswald-latin.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Oswald;
+  src: url("/fonts/oswald-cyrillic.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+  unicode-range: U+0400-052F, U+2116, U+20BD;
+}
+
+:root {
+  --ink: #242521;
+  --muted: #65655e;
+  --line: #cccac0;
+  --accent: #ff581c;
+  --paper: #f6f5ee;
+  --warm: #ffe8d9;
+  --mono: Consolas, "Courier New", monospace;
+  --width: min(1200px, 93%);
+  font:
+    14px / 1.45 Golos,
+    Arial,
+    sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2 {
+  font:
+    600 30px / 1.2 Oswald,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+}
+button,
+input,
+a {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  background: none;
+  border: none;
+  text-decoration: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition:
+      background 0.16s,
+      color 0.16s;
+  }
+}
+button:hover,
+a:hover {
+  color: #ae3606;
+}
+:focus-visible {
+  outline: 3px solid #1261ab;
+  outline-offset: 3px;
+}
+svg {
+  flex: none;
+  stroke-width: 1.8;
+}
+p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.load-error {
+  max-width: min(440px, 90%);
+  margin: 12vh auto;
+  display: grid;
+  gap: 20px;
+}
+.load-error button {
+  background: var(--accent);
+  min-height: 48px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  :root {
+    --width: calc(100% - 32px);
+  }
+  h2 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 380px) {
+  :root {
+    --width: calc(100% - 22px);
+  }
+}
