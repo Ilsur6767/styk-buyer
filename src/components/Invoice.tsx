@@ -1,4 +1,4 @@
-import { CheckCircle2, Download, ExternalLink, Eye, FileClock } from 'lucide-react'
+import { CheckCircle2, Download, Eye, FileClock } from 'lucide-react'
 import { useState } from 'react'
 import type { Buyer } from '../domain/buyer'
 import { money, positions } from '../domain/format'
@@ -83,21 +83,10 @@ export function InvoiceCard({ order, buyer }: { order: Order; buyer: Buyer }) {
       </div>
       {preview && document?.status === 'ready' && (
         <Dialog title={`Счёт №${invoice.number}`} onClose={() => setPreview(false)} wide>
-          <a
-            className={s.preview}
-            href={document.url}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Открыть PDF крупнее в новой вкладке"
-          >
-            <InvoicePreview
-              elements={document.elements}
-              label={`Счёт на ${money(totalKopecks)} · ${buyer.name}`}
-            />
-            <span className={s.openPdf}>
-              Открыть PDF крупнее <ExternalLink size={16} />
-            </span>
-          </a>
+          <InvoicePreview
+            elements={document.elements}
+            label={`Счёт на ${money(totalKopecks)} · ${buyer.name}`}
+          />
           {download}
         </Dialog>
       )}
