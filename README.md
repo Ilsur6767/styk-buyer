@@ -1,6 +1,6 @@
 # СТЫК — личный кабинет покупателя
 
-**[Открыть заявку №853933](https://styk-buyer.pages.dev/)**
+**[Открыть заявку №853933 на Vercel](https://styk-buyer.vercel.app/)**
 
 Одностраничный прототип для заявки №853933. Покупатель видит, какие товары уже подобраны, может сверить предложение с исходным запросом и скачать счёт. Все реквизиты вымышлены. Документы предназначены только для сверки.
 
@@ -82,12 +82,28 @@ React удобен для нескольких частей экрана, кот
 
 ## Публикация
 
-Приложение размещено на [Cloudflare Pages](https://styk-buyer.pages.dev/) через [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/). Обновление репозитория само по себе не публикует новую версию.
+Приложение доступно на [styk-buyer.vercel.app](https://styk-buyer.vercel.app/). Статическая сборка публикуется через [Vercel CLI](https://vercel.com/docs/cli/deploy#prebuilt). Автоматическая публикация при изменении ветки `main` не настроена.
 
-1. Из чистой копии проекта выполните `npm ci` и `npm run check`.
-2. Откройте в Cloudflare раздел Workers & Pages и создайте проект Pages с прямой загрузкой готовых файлов.
-3. Укажите свободное имя, загрузите папку `dist` с `index.html` в корне и запустите публикацию. Для повторной публикации загрузите новую сборку в тот же проект.
-4. Откройте выданный HTTPS-адрес в приватном окне без входа. Проверьте начальную сумму, смену сценария и скачивание обоих PDF.
+Чтобы разместить свою копию, выполните команды в PowerShell из корня чистого репозитория. При первом запуске войдите в Vercel и укажите свободное имя проекта. Для обновления используйте имя того же проекта в своём аккаунте.
+
+```powershell
+npm ci
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось установить зависимости' }
+npm run check
+if ($LASTEXITCODE -ne 0) { throw 'Сборка не прошла проверку' }
+npx --yes vercel@69.10.0 login
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось войти в Vercel' }
+$project = Read-Host 'Имя проекта Vercel'
+if ([string]::IsNullOrWhiteSpace($project)) { throw 'Укажите имя проекта' }
+$stage = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+$output = Join-Path $stage '.vercel/output'
+New-Item -ItemType Directory -Path $output -Force | Out-Null
+Copy-Item -LiteralPath 'dist' -Destination (Join-Path $output 'static') -Recurse
+[System.IO.File]::WriteAllText((Join-Path $output 'config.json'), '{"version":3}')
+npx --yes vercel@69.10.0 deploy --cwd $stage --prebuilt --prod --project $project --create-if-missing --yes
+```
+
+Откройте постоянный адрес проекта в приватном окне без входа. Проверьте, что при первом открытии показаны 9 из 10 позиций на 131 786 ₽. Скачайте первый счёт, выберите последний этап на шкале и скачайте обновлённый счёт на 136 746 ₽.
 
 ## Границы прототипа
 
